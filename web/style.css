@@ -1,0 +1,29 @@
+html, body { margin: 0; background: transparent; overflow: hidden; font-family: 'Segoe UI', Roboto, Arial, sans-serif; user-select: none; }
+body.preview { background: radial-gradient(circle at 50% 40%, #2c3442, #0b0e13 70%); height: 100vh; }
+
+.lock {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    display: flex; flex-direction: column; align-items: center; gap: 16px;
+    color: #e9eef5;
+}
+.lock.hidden { display: none; }
+.dial { width: 300px; height: 300px; filter: drop-shadow(0 20px 40px rgba(0,0,0,.6)); }
+.dial.hit { animation: hit .25s; }
+.dial.miss { animation: shake .3s; }
+@keyframes hit { 50% { transform: scale(1.04); } }
+@keyframes shake { 20% { transform: translateX(-8px) rotate(-2deg); } 60% { transform: translateX(8px) rotate(2deg); } }
+#zone { transition: stroke .15s; }
+.dial.miss #zone { stroke: #ff5d73; }
+#pick { transform-origin: 150px 150px; }
+
+.pins { display: flex; gap: 10px; padding: 10px 16px; border-radius: 14px; background: rgba(10,12,16,.75); }
+.pin { width: 14px; height: 34px; border-radius: 4px; background: #2a313c; position: relative; overflow: hidden; }
+.pin::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 30%; background: #4a5566; transition: height .25s, background .25s; }
+.pin.set::after { height: 100%; background: linear-gradient(180deg, #a99bff, #6fe3ff); }
+
+.info { font-size: 13px; padding: 8px 14px; border-radius: 10px; background: rgba(10,12,16,.75); }
+.key { display: inline-block; padding: 2px 7px; border-radius: 5px; background: #e9eef5; color: #0f1217; font-weight: 700; font-size: 11px; }
+.sep { opacity: .4; margin: 0 6px; }
+.misses { display: flex; gap: 6px; }
+.misses i { width: 10px; height: 10px; border-radius: 50%; background: #6fe3ff; box-shadow: 0 0 8px #6fe3ff; }
+.misses i.lost { background: #3a2028; box-shadow: none; }
