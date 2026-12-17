@@ -1,1 +1,9 @@
-{"version":"1.0.0","changelog":["First release: lockpick minigame with export, plus vehicle lockpicking with alarm and broken picks"]}
+{
+  "version": "1.0.1",
+  "critical": false,
+  "changelog": [
+    "1.0.1: Indbygget opdateringstjek: serverkonsollen og admins får besked, når en ny version er ude",
+    "First release: lockpick minigame with export, plus vehicle lockpicking with alarm and broken picks"
+  ],
+  "download": "https://komadev.dk"
+}
